@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function activeUser() { return signedIn() && myProfile().active == true; }
+    function superAdmin() { return activeUser() && myProfile().role == 'super_admin'; }
+    function canRead(module) { return activeUser() && (superAdmin() || myProfile().permissions[module].view == true); }
+    function canWrite(module) { return activeUser() && (superAdmin() || myProfile().permissions[module].edit == true || myProfile().permissions[module].create == true); }
+    match /users/{uid} {
+      allow read: if superAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update, delete: if superAdmin();
+    }
+    match /guardians/{id} { allow read: if canRead('guardians'); allow create, update: if canWrite('guardians'); allow delete: if superAdmin(); }
+    match /students/{id} { allow read: if canRead('students'); allow create, update: if canWrite('students'); allow delete: if superAdmin(); }
+    match /announcements/{id} { allow read: if activeUser(); allow create, update: if canWrite('announcements'); allow delete: if superAdmin(); }
+    match /schedule/{id} { allow read: if activeUser(); allow create, update: if canWrite('schedule'); allow delete: if superAdmin(); }
+    match /attendance/{id} { allow read: if canRead('attendance'); allow create, update: if canWrite('attendance'); allow delete: if superAdmin(); }
+    match /dues/{id} { allow read: if canRead('dues'); allow create, update: if canWrite('dues'); allow delete: if superAdmin(); }
+    match /aspirations/{id} { allow read: if canRead('aspirations'); allow create: if activeUser(); allow update: if canWrite('aspirations'); allow delete: if superAdmin(); }
+    match /documents/{id} { allow read: if activeUser(); allow create, update: if canWrite('documents'); allow delete: if superAdmin(); }
+    match /media/{id} { allow read: if activeUser(); allow create, update: if canWrite('media'); allow delete: if superAdmin(); }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

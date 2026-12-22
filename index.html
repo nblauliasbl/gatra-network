@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#303033"><title>GATRA NETWORK</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth-wrap" id="loginView">
+    <section class="auth-card">
+      <div class="brand-mark">GN</div><p class="eyebrow">GATRADIKSA 2026/2027</p>
+      <h1>GATRA NETWORK</h1><p class="muted">CONNECT · COORDINATE · COLLABORATE</p>
+      <form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Kata sandi<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Masuk</button><p id="loginMessage" class="message" role="status"></p></form>
+      <small>Akun dibuat oleh Admin Utama. Pendaftaran publik tidak tersedia.</small>
+    </section>
+  </main>
+  <div id="appView" class="app hidden">
+    <header class="topbar"><div><strong>GATRA NETWORK</strong><small>Gatradiksa 2026/2027</small></div><button id="logoutBtn" class="secondary">Keluar</button></header>
+    <aside class="sidebar"><div class="side-brand">GATRA NETWORK</div><nav id="navigation"></nav></aside>
+    <main class="content"><div class="welcome"><p class="eyebrow">RUANG KOORDINASI</p><h1 id="pageTitle">Dashboard</h1><p id="userInfo" class="muted"></p></div><section id="pageContent" class="panel"><h2>Selamat datang</h2><p>Pilih menu untuk membuka modul yang tersedia untuk akun Anda.</p></section></main>
+    <nav id="mobileNav" class="mobile-nav"></nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body></html>
