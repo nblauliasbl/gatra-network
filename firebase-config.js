@@ -1,8 +1,6 @@
-// Tempel konfigurasi Web App dari Firebase Console di objek ini.
-// Jangan pernah menaruh password, service-account key, atau private key di sini.
 export const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI_AUTH_DOMAIN",
-  projectId: "ISI_PROJECT_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyDfndY0d_XulsRsGkfVlkQaX8ihkEQ1qc8",
+  authDomain: "gatra-network.firebaseapp.com",
+  projectId: "gatra-network",
+  appId: "1:374043995673:web:877c0fc63e1d7874734488"
 };
