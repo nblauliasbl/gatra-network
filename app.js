@@ -147,7 +147,7 @@ async function enter(user) {
       await signOut(auth);
 
       showMessage(
-        'Profil belum ditemukan. Pastikan dokumen users menggunakan UID akun ini.'
+        'Profil tidak ditemukan. UID aplikasi: ' + user.uid
       );
 
       return;
